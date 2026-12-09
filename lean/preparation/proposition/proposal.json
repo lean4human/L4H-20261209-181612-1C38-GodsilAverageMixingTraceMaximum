@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a connected finite simple graph on $n$ vertices, and let $K_n$ be the complete graph on $n$ vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →\n    (godsilAdjacencyAverageMixing G).trace ≤ (godsilAdjacencyAverageMixing (⊤ : SimpleGraph (Fin n))).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each distinct eigenvalue $\\theta$ of the adjacency matrix $A(G)$, let $E_\\theta(G)$ be the orthogonal projection onto its eigenspace.",
+      "id": "spectral-projectors",
+      "lean_fragment": "let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ, vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The average mixing matrix for the continuous-time quantum walk with adjacency Hamiltonian is\n\n$$\n\\widehat M_A(G)=\\sum_{\\theta\\in\\operatorname{Spec}(A(G))} E_\\theta(G)\\circ E_\\theta(G),\n$$\n\nwhere $\\circ$ denotes entrywise multiplication.",
+      "id": "average-mixing",
+      "lean_fragment": "∑ θ ∈ univ.image hA.eigenvalues, godsilAdjacencySpectralIdempotent G θ ⊙ godsilAdjacencySpectralIdempotent G θ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every such $G$,\n\n$$\n\\operatorname{tr}\\widehat M_A(G)\\le \\operatorname{tr}\\widehat M_A(K_n).\n$$",
+      "id": "trace-maximum",
+      "lean_fragment": "(godsilAdjacencyAverageMixing G).trace ≤ (godsilAdjacencyAverageMixing (⊤ : SimpleGraph (Fin n))).trace",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ee24672515facb45d5ada70dd7cb124478521d0",
+  "reading": {
+    "en": {
+      "contribution": "The target constructs the eigenspace projectors, forms their entrywise-square sum and compares its trace with the trace for the same-order complete graph.",
+      "credit": "Chris Godsil, Krystal Guo and Mariia Sobchuk stated Conjecture 9.1 in the 2019 preprint arXiv:1910.02039v1. The archived connected formulation is proved by the pinned TrureTuring theorem.",
+      "motivation": "The diagonal entries are the long-run return probabilities of the adjacency quantum walk. Their sum measures return across all starting vertices at fixed graph order.",
+      "statement": "Let $G$ be a connected finite simple graph on $n$ vertices, and let $K_n$ be the complete graph on $n$ vertices. For each distinct eigenvalue $\\theta$ of the adjacency matrix $A(G)$, let $E_\\theta(G)$ be the orthogonal projection onto its eigenspace. The average mixing matrix for the continuous-time quantum walk with adjacency Hamiltonian is\n\n$$\n\\widehat M_A(G)=\\sum_{\\theta\\in\\operatorname{Spec}(A(G))} E_\\theta(G)\\circ E_\\theta(G),\n$$\n\nwhere $\\circ$ denotes entrywise multiplication. Show that for every such $G$,\n\n$$\n\\operatorname{tr}\\widehat M_A(G)\\le \\operatorname{tr}\\widehat M_A(K_n).\n$$",
+      "title": "Maximum adjacency average mixing trace on connected graphs (Godsil–Guo–Sobchuk Conjecture 9.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标用邻接矩阵的正交谱投影及其逐项平方定义平均混合矩阵，并比较任意有限连通简单图与同阶完全图的迹。",
+      "credit": "Chris Godsil、Krystal Guo 和 Mariia Sobchuk 于 2019 年预印本 arXiv:1910.02039v1 中提出猜想 9.1。固定 TrureTuring 声明证明档案所登记的连通图版本。",
+      "motivation": "邻接量子行走的平均混合矩阵中，每个对角元是该顶点的长期平均返回概率。对它们求和可比较同阶图的总返回概率。",
+      "statement": "设 $G$ 是有 $n$ 个顶点的有限连通简单图，$K_n$ 是同阶完全图。对邻接矩阵 $A(G)$ 的每个不同特征值 $\\theta$，记 $E_\\theta(G)$ 为到其特征空间的正交投影。以邻接矩阵为哈密顿量的连续时间量子行走的平均混合矩阵为\n\n$$\n\\widehat M_A(G)=\\sum_{\\theta\\in\\operatorname{Spec}(A(G))} E_\\theta(G)\\circ E_\\theta(G),\n$$\n\n其中 $\\circ$ 表示逐项乘积。证明对每个这样的 $G$ 都有\n\n$$\n\\operatorname{tr}\\widehat M_A(G)\\le \\operatorname{tr}\\widehat M_A(K_n).\n$$",
+      "title": "连通图的邻接平均混合矩阵最大迹（Godsil–Guo–Sobchuk 猜想 9.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181612-1C38-GodsilAverageMixingTraceMaximum",
+  "review_scope": {
+    "boundary_cases": "Connectedness entails positive order, and at order one equality holds. An edgeless graph of order at least two has trace n and is excluded by the domain.",
+    "correspondence": {
+      "conclusion": "At fixed order the adjacency average mixing trace of G is bounded above by that of the complete graph. The bound is attained by taking G complete.",
+      "correspondence": "Lean groups the real adjacency eigenbasis by eigenvalue, sums over the distinct values, takes Hadamard squares and compares trace with the top graph on the same type.",
+      "definitions": "Theorem 2.1 on p. 3 is the Schur-square sum of the orthogonal projections onto the distinct eigenspaces. The target takes real adjacency as Hamiltonian.",
+      "hypotheses": "The graph is finite, simple, undirected and connected. Lean uses SimpleGraph (Fin n), a decidable adjacency relation and G.Connected.",
+      "reviewer": "site-review-IPfwpnk3z8a8xdPd43v9QbgdW_cydI7w3LYiu7KUH6A",
+      "scope": "The target covers the full connected adjacency comparison from the archive, including irregular graphs and the singleton. The classification of all maximizers is a separate question.",
+      "source_statement": "The source is arXiv:1910.02039v1, Section 9, Conjecture 9.1, p. 15, with the p. 13 lead-in and the fixed archive specifying the connected domain."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs and real matrix operations. The separate solution uses the pinned TrureTuring theorem result.",
+    "domains": "The vertex type is Fin n, the graph is simple, and the projectors, average mixing matrix and trace are over the reals.",
+    "nonvacuity": "For every positive order the complete graph is connected and its trace attains the upper bound.",
+    "preparer": "site-publication-2ee24672515facb45d5ada70dd7cb124478521d0",
+    "reviewer": "site-review-IPfwpnk3z8a8xdPd43v9QbgdW_cydI7w3LYiu7KUH6A",
+    "source_sha256": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63",
+    "target_digest": "ca52a81eb363b958d8dca6766cdffb089dad848cc23c02e141836317f7a0b4cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chris Godsil",
+      "Krystal Guo",
+      "Mariia Sobchuk"
+    ],
+    "locator": "arXiv:1910.02039v1, §9, Conjecture 9.1 (p. 15), in the archived connected-graph formulation.",
+    "path": "README.md",
+    "prior_credit": "Godsil, Guo and Sobchuk give the spectral formula and the complete-graph calculation in §2 (p. 3) and §6 (p. 9). Corollary 6.3 covers the connected regular case, and Table 2 gives computations for orders 3–8. Their Laplacian result in Corollary 5.2 uses a different Hamiltonian. The cited TrureTuring declaration proves the full comparison for connected graphs using adjacency.",
+    "revision": "2ee24672515facb45d5ada70dd7cb124478521d0",
+    "sha256": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63"
+  },
+  "source_digest": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63",
+  "sources": {
+    "README.md": {
+      "sha256": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.LinearAlgebra.Matrix.Hadamard\nimport Mathlib.Algebra.Order.Chebyshev\n\nopen Matrix Finset\n\n/-- The orthogonal projection onto the real adjacency eigenspace with eigenvalue θ. -/\nnoncomputable def godsilAdjacencySpectralIdempotent {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (θ : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ i with hA.eigenvalues i = θ, vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)\n\n/-- The sum of the Schur squares of the projections for distinct adjacency eigenvalues. -/\nnoncomputable def godsilAdjacencyAverageMixing {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] :\n    Matrix (Fin n) (Fin n) ℝ :=\n  let hA : (G.adjMatrix ℝ).IsHermitian := isHermitian_iff_isSymm.mpr G.isSymm_adjMatrix\n  ∑ θ ∈ univ.image hA.eigenvalues, godsilAdjacencySpectralIdempotent G θ ⊙ godsilAdjacencySpectralIdempotent G θ\n\n/-- Conjecture 9.1 of Godsil, Guo and Sobchuk over connected finite simple graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →\n    (godsilAdjacencyAverageMixing G).trace ≤ (godsilAdjacencyAverageMixing (⊤ : SimpleGraph (Fin n))).trace\n",
+    "state": "preparing",
+    "target_digest": "ca52a81eb363b958d8dca6766cdffb089dad848cc23c02e141836317f7a0b4cf"
+  },
+  "target_id": "proposition"
+}

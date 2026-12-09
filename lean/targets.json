@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181612-1C38-GodsilAverageMixingTraceMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a connected finite simple graph on $n$ vertices, and let $K_n$ be the complete graph on $n$ vertices. For each distinct eigenvalue $\\theta$ of the adjacency matrix $A(G)$, let $E_\\theta(G)$ be the orthogonal projection onto its eigenspace. The average mixing matrix for the continuous-time quantum walk with adjacency Hamiltonian is\n\n$$\n\\widehat M_A(G)=\\sum_{\\theta\\in\\operatorname{Spec}(A(G))} E_\\theta(G)\\circ E_\\theta(G),\n$$\n\nwhere $\\circ$ denotes entrywise multiplication. Show that for every such $G$,\n\n$$\n\\operatorname{tr}\\widehat M_A(G)\\le \\operatorname{tr}\\widehat M_A(K_n).\n$$",
+          "title": "Maximum adjacency average mixing trace on connected graphs (Godsil–Guo–Sobchuk Conjecture 9.1)",
+          "value": "The diagonal entries are the long-run average return probabilities at the vertices. The conjecture identifies a graph maximizing their sum at each order."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n$ 个顶点的有限连通简单图，$K_n$ 是同阶完全图。对邻接矩阵 $A(G)$ 的每个不同特征值 $\\theta$，记 $E_\\theta(G)$ 为到其特征空间的正交投影。以邻接矩阵为哈密顿量的连续时间量子行走的平均混合矩阵为\n\n$$\n\\widehat M_A(G)=\\sum_{\\theta\\in\\operatorname{Spec}(A(G))} E_\\theta(G)\\circ E_\\theta(G),\n$$\n\n其中 $\\circ$ 表示逐项乘积。证明对每个这样的 $G$ 都有\n\n$$\n\\operatorname{tr}\\widehat M_A(G)\\le \\operatorname{tr}\\widehat M_A(K_n).\n$$",
+          "title": "连通图的邻接平均混合矩阵最大迹（Godsil–Guo–Sobchuk 猜想 9.1）",
+          "value": "对角元是从各顶点出发的量子行走的长期平均返回概率。该猜想确定了每个阶数上使这些概率之和最大的一个图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chris Godsil",
+          "Krystal Guo",
+          "Mariia Sobchuk"
+        ],
+        "locator": "arXiv:1910.02039v1, §9, Conjecture 9.1 (p. 15), in the archived connected-graph formulation.",
+        "path": "README.md",
+        "prior_credit": "Godsil, Guo and Sobchuk give the spectral formula and the complete-graph calculation in §2 (p. 3) and §6 (p. 9). Corollary 6.3 covers the connected regular case, and Table 2 gives computations for orders 3–8. Their Laplacian result in Corollary 5.2 uses a different Hamiltonian. The cited TrureTuring declaration proves the full comparison for connected graphs using adjacency.",
+        "revision": "2ee24672515facb45d5ada70dd7cb124478521d0",
+        "sha256": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63"
+      },
+      "state": "preparing",
+      "target_digest": "ca52a81eb363b958d8dca6766cdffb089dad848cc23c02e141836317f7a0b4cf"
+    }
+  }
 }

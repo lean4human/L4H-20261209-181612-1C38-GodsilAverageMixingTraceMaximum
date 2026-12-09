@@ -24,6 +24,30 @@
           "value": "对角元是从各顶点出发的量子行走的长期平均返回概率。该猜想确定了每个阶数上使这些概率之和最大的一个图。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness entails positive order, and at order one equality holds. An edgeless graph of order at least two has trace n and is excluded by the domain.",
+        "correspondence": {
+          "conclusion": "At fixed order the adjacency average mixing trace of G is bounded above by that of the complete graph. The bound is attained by taking G complete.",
+          "correspondence": "Lean groups the real adjacency eigenbasis by eigenvalue, sums over the distinct values, takes Hadamard squares and compares trace with the top graph on the same type.",
+          "definitions": "Theorem 2.1 on p. 3 is the Schur-square sum of the orthogonal projections onto the distinct eigenspaces. The target takes real adjacency as Hamiltonian.",
+          "hypotheses": "The graph is finite, simple, undirected and connected. Lean uses SimpleGraph (Fin n), a decidable adjacency relation and G.Connected.",
+          "reviewer": "site-review-IPfwpnk3z8a8xdPd43v9QbgdW_cydI7w3LYiu7KUH6A",
+          "scope": "The target covers the full connected adjacency comparison from the archive, including irregular graphs and the singleton. The classification of all maximizers is a separate question.",
+          "source_statement": "The source is arXiv:1910.02039v1, Section 9, Conjecture 9.1, p. 15, with the p. 13 lead-in and the fixed archive specifying the connected domain."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs and real matrix operations. The separate solution uses the pinned TrureTuring theorem result.",
+        "domains": "The vertex type is Fin n, the graph is simple, and the projectors, average mixing matrix and trace are over the reals.",
+        "evidence": {
+          "audit_sha256": "90409b7a1dc039b682fd57677390ef284ee95dbd80b9c2ddc8e4c8bfdbed61ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b1ffa8de8ccf9e8a85d8da752577c01bd09bb846b3fb4b625798628ea975811"
+        },
+        "nonvacuity": "For every positive order the complete graph is connected and its trace attains the upper bound.",
+        "preparer": "site-publication-2ee24672515facb45d5ada70dd7cb124478521d0",
+        "reviewer": "site-review-IPfwpnk3z8a8xdPd43v9QbgdW_cydI7w3LYiu7KUH6A",
+        "source_sha256": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63",
+        "target_digest": "ca52a81eb363b958d8dca6766cdffb089dad848cc23c02e141836317f7a0b4cf"
+      },
       "source": {
         "authors": [
           "Chris Godsil",
@@ -36,7 +60,7 @@
         "revision": "2ee24672515facb45d5ada70dd7cb124478521d0",
         "sha256": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca52a81eb363b958d8dca6766cdffb089dad848cc23c02e141836317f7a0b4cf"
     }
   }

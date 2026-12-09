@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness supplies a vertex and therefore positive order. Order one is included. The order-at-least-two edgeless example falls outside the quantified domain.",
+      "clause": "graph-domain",
+      "conclusion": "The complete graph on the right uses the same Fin n vertex type. Relabelling by a permutation conjugates the projectors and preserves the trace of the Schur-square sum.",
+      "definitions": "SimpleGraph gives symmetric irreflexive adjacency with at most one edge between two vertices. Its top graph has every edge between distinct vertices.",
+      "dependencies": "Mathlib supplies Fin, SimpleGraph, adjacency matrices and connectivity. A classical decidable adjacency instance is available for every graph in the mathematical domain.",
+      "hypotheses": "G.Connected is the graph hypothesis beyond being finite and simple. DecidableRel G.Adj supplies adjacency decisions for the matrix construction.",
+      "nonvacuity": "At each positive order the complete graph is connected and admits decidable adjacency. In particular the singleton is an actual instance of the statement.",
+      "quantifiers": "The quantifiers range over every natural number n and every graph on Fin n. Every finite graph of order n can be presented on Fin n by relabelling.",
+      "scope_and_credit": "The authors state Conjecture 9.1 on p. 15. The fixed archive and its recorded issue 11821 specify the connected interpretation of the original sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A theta outside the spectrum gives the zero matrix by the empty sum. In the singleton graph the sole eigenvalue is zero and its projector is the identity.",
+      "clause": "spectral-projectors",
+      "conclusion": "The matrix is E_theta(G), acting as identity on the entire theta eigenspace and as zero on its orthogonal complement.",
+      "definitions": "A real symmetric adjacency matrix is Hermitian. Summing the rank-one outer products of the selected orthonormal eigenvectors gives the orthogonal projector.",
+      "dependencies": "Mathlib provides Hermitian eigenvalues and an orthonormal eigenbasis for the real adjacency matrix, Finset filtering, and vecMulVec for outer products.",
+      "hypotheses": "Undirected adjacency gives the symmetry required for the Hermitian decomposition. The projector construction handles arbitrary spectral multiplicities.",
+      "nonvacuity": "The real adjacency matrix of every connected graph acts on a positive-dimensional vertex space, so at least one eigenspace contributes a nonzero projector.",
+      "quantifiers": "For each fixed graph and real theta, the filtered sum ranges over all basis vectors with eigenvalue theta, including every basis vector of a multiple eigenspace.",
+      "scope_and_credit": "Section 2 on p. 3 takes the projections onto distinct eigenspaces. The frozen Lean construction implements these projectors and agrees with the pinned TrureTuring definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the sole projector is the one-by-one identity, whose entrywise square is again identity. Thus the formula applies at order one.",
+      "clause": "average-mixing",
+      "conclusion": "The sum gives a real matrix on the two Fin n vertex indices. Its trace adds the diagonal entries of the Schur-square sum.",
+      "definitions": "The operator ⊙ takes the entrywise square of each whole spectral projector. Summing these matrices gives the adjacency specialization of Theorem 2.1.",
+      "dependencies": "This definition uses Mathlib Hadamard multiplication and Finset.image, and the preceding projector. Theorem 2.1 identifies the sum with the continuous-time average.",
+      "hypotheses": "The graph supplies the adjacency rather than the Laplacian Hamiltonian. The spectral definition is available for any simple graph on the finite vertex type.",
+      "nonvacuity": "On the connected domain the spectrum is nonempty. The singleton gives a concrete case with the average mixing matrix equal to identity and trace one.",
+      "quantifiers": "The Finset image of the adjacency eigenvalues lists each real eigenvalue once, even when several orthonormal eigenvectors have that same eigenvalue.",
+      "scope_and_credit": "Godsil, Guo and Sobchuk present the spectral identity as Theorem 2.1, with credit to their reference [5]. This formalization specializes it to adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the graph is complete and the traces coincide. Empty vertex types and disconnected edgeless graphs of order at least two are excluded by connectedness.",
+      "clause": "trace-maximum",
+      "conclusion": "The real inequality has the trace for G on the left and the complete graph trace on the right. The non-strict inequality allows several maximizers.",
+      "definitions": "Matrix.trace sums the diagonal of the adjacency average mixing matrix. The graph denoted by top is the complete graph on the same vertex type.",
+      "dependencies": "The frozen target depends on its preceding definitions and Mathlib trace. The proof separately cites the fixed TrureTuring result for the same proposition.",
+      "hypotheses": "The implication assumes G.Connected. Its decidable adjacency instance supports the matrix construction, and the quantifier includes regular and irregular connected graphs.",
+      "nonvacuity": "For each positive n the graph K_n itself satisfies the hypothesis and gives equality, so the bound is attained in the quantified class.",
+      "quantifiers": "For every natural order and every connected finite simple graph on Fin n the inequality is required, with the comparator fixed solely by n.",
+      "scope_and_credit": "Conjecture 9.1 asks for attainment. Table 2 provides finite-order adjacency data, Corollary 6.3 is cited for the regular case, and Corollary 5.2 concerns the Laplacian.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b1ffa8de8ccf9e8a85d8da752577c01bd09bb846b3fb4b625798628ea975811",
+  "repository": "lean4human/L4H-20261209-181612-1C38-GodsilAverageMixingTraceMaximum",
+  "reviewer_operation": "site-review-IPfwpnk3z8a8xdPd43v9QbgdW_cydI7w3LYiu7KUH6A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 9.1 on p. 15 asks for adjacency trace attainment at each order. Its p. 13 lead-in cites Table 2 and Corollary 6.3. The fixed archive states the connected interpretation and the frozen assumptions give the edgeless example explaining it. The anchored clauses cover the full graph domain, same-order complete graph, projections onto distinct eigenspaces, Schur-square sum and non-strict trace inequality. They preserve the singleton, irregular connected graphs and repeated eigenvalues.",
+  "source_digest": "2e1b846113725af9d32f131d1fe00c93c240710444f359094f9db3ff36d4ea63",
+  "target_id": "proposition"
+}
